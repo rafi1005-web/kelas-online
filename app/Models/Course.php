@@ -47,7 +47,7 @@ class Course extends Model
     public function getImageUrlAttribute(): string
     {
         return $this->image
-            ? Storage::url($this->image)
+            ? Storage::disk('public')->url($this->image)
             : 'https://placehold.co/600x400?text=Kelas';
     }
 
