@@ -52,7 +52,12 @@
                                     {{ $course->status->label() }}
                                 </span>
                             </td>
-                            <td class="text-center">{{ $course->registrations_count }}</td>
+                            <td class="text-center">
+                                <a href="{{ route('admin.registrations.index', ['course' => $course->id]) }}"
+                                   class="text-decoration-none" title="Lihat pendaftar">
+                                    {{ $course->registrations_count }}
+                                </a>
+                            </td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('admin.courses.edit', $course) }}"
                                    class="btn btn-sm btn-outline-primary" title="Ubah">

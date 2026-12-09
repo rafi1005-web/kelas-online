@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\RegistrantController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\RegistrationController;
@@ -24,4 +25,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('courses', CourseController::class)->except('show');
+
+    Route::get('registrations', [RegistrantController::class, 'index'])->name('registrations.index');
+    Route::patch('registrations/{registration}', [RegistrantController::class, 'update'])->name('registrations.update');
 });
