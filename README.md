@@ -1,58 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kelas Online
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website kelas online sederhana untuk sebuah lembaga pelatihan teknologi. Terdiri dari **Landing Page** untuk pengunjung (melihat kelas dan mendaftar) dan **Dashboard Admin** untuk pengelola (mengelola kategori, kelas, dan pendaftar).
 
-## About Laravel
+Dibuat sebagai technical test magang.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Versi yang digunakan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Komponen | Versi |
+|---|---|
+| PHP | 8.4.12 (minimal 8.3) |
+| Laravel | 13 (framework v13.46.0) |
+| Database | MySQL 8.4.3 |
+| Composer | 2.x |
+| Lingkungan lokal | Laragon 2026 (Apache, MySQL, Mailpit) |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Template dan pustaka pihak ketiga
 
-## Learning Laravel
+| Nama | Sumber | Keterangan |
+|---|---|---|
+| Bootstrap 5.3.3 | https://getbootstrap.com (CDN jsDelivr) | Framework CSS untuk Landing Page dan Dashboard |
+| Bootstrap Icons 1.11.3 | https://icons.getbootstrap.com (CDN jsDelivr) | Ikon |
+| placehold.co | https://placehold.co | Gambar sementara untuk kelas yang belum memiliki gambar |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Layout Dashboard Admin (sidebar, navbar, kartu ringkasan) dibuat sendiri di atas Bootstrap, tidak memakai template admin pihak ketiga. Konten kelas, kategori, dan pendaftar adalah data contoh (dummy) dari seeder.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Fitur
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Landing Page**
+- Hero, daftar kelas, detail kelas, dan informasi kontak
+- Hanya kelas berstatus *published* yang tampil
+- Pencarian (judul atau instruktur), filter kategori, dan pagination (6 per halaman)
+- Formulir pendaftaran (nama, email, nomor telepon); satu email tidak bisa mendaftar dua kali di kelas yang sama
+- Responsif di HP dan komputer
 
-## Agentic Development
+**Dashboard Admin** (wajib login)
+- Login dan logout
+- Ringkasan: jumlah kelas, jumlah pendaftar, dan 5 pendaftar terbaru
+- CRUD kategori (kategori yang masih memiliki kelas tidak bisa dihapus)
+- CRUD kelas: judul, deskripsi, kategori, instruktur, harga/gratis, gambar, status draft/published
+- Pencarian, filter, dan pagination pada daftar kelas
+- Kelola pendaftar: lihat per kelas, ubah status (pending, diterima, ditolak), cari, filter, dan pagination
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+**Fitur bonus yang dikerjakan**
+- Ekspor data pendaftar ke CSV (mengikuti filter yang aktif)
+- Email konfirmasi saat pendaftaran (dikirim lewat SMTP; di lokal memakai Mailpit)
+- Automated test (PHPUnit, 5 feature test untuk pendaftaran dan ekspor)
 
-```bash
-composer require laravel/boost --dev
+## Cara instalasi
 
-php artisan boost:install
-```
+Prasyarat: PHP 8.3 atau lebih baru, Composer, MySQL (atau MariaDB/PostgreSQL), dan Git.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+1. Clone repository dan masuk ke foldernya:
 
-## Contributing
+        git clone <url-repository>
+        cd kelas-online
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. Pasang dependensi:
 
-## Code of Conduct
+        composer install
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. Salin file environment dan buat application key:
 
-## Security Vulnerabilities
+        cp .env.example .env
+        php artisan key:generate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   (Di Windows PowerShell: `Copy-Item .env.example .env`)
 
-## License
+4. Buat database kosong bernama `kelas_online` (collation `utf8mb4_unicode_ci`), lalu atur koneksinya di `.env`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+        DB_CONNECTION=mysql
+        DB_HOST=127.0.0.1
+        DB_PORT=3306
+        DB_DATABASE=kelas_online
+        DB_USERNAME=root
+        DB_PASSWORD=
+
+   Untuk email konfirmasi di lokal (opsional, memakai Mailpit):
+
+        MAIL_MAILER=smtp
+        MAIL_HOST=127.0.0.1
+        MAIL_PORT=1025
+        MAIL_FROM_ADDRESS="noreply@kelasonline.test"
+
+5. Jalankan migrasi dan seeder, lalu buat symbolic link untuk gambar:
+
+        php artisan migrate --seed
+        php artisan storage:link
+
+6. Jalankan aplikasi:
+
+        php artisan serve
+
+   Buka http://127.0.0.1:8000. Email yang terkirim bisa dilihat di Mailpit (http://localhost:8025).
+
+## Akun admin
+
+Halaman login: http://127.0.0.1:8000/admin/login
+
+| Email | Password |
+|---|---|
+| admin@kelasonline.test | password123 |
+
+Akun dibuat oleh `AdminSeeder`. Ganti passwordnya jika aplikasi dipakai di luar keperluan demo.
+
+## Data contoh
+
+Seeder membuat 4 kategori, 12 kelas (10 published dan 2 draft), dan 3 pendaftar contoh dengan status berbeda.
+
+## Menjalankan test
+
+        php artisan test
+
+Test memakai SQLite di memori (diatur di `phpunit.xml`), sehingga tidak menyentuh database MySQL aplikasi.
+
+## Struktur kode yang relevan
+
+- `app/Enums`: `CourseStatus` dan `RegistrationStatus` (Enum PHP)
+- `app/Models`: `Category`, `Course`, `Registration` beserta relasi Eloquent
+- `app/Http/Requests`: validasi dengan Form Request dan pesan bahasa Indonesia
+- `app/Http/Controllers`: controller landing page, pendaftaran, dan `Admin/*`
+- `app/Mail`: email konfirmasi pendaftaran
+- `resources/views/components`: komponen dan layout Blade yang dipakai ulang
+- `database/migrations` dan `database/seeders`
+- `docs/analisis-perancangan.md`: kebutuhan fungsional, use case diagram, dan ERD
+
+## Catatan
+
+- File ekspor CSV memakai koma sebagai pemisah. Di Excel dengan pengaturan regional Indonesia, buka lewat menu Data > From Text/CSV dan pilih delimiter Comma.
+- Zona waktu aplikasi diatur ke Asia/Jakarta.
+
+## Yang belum dikerjakan
+
+- Halaman blog atau artikel (fitur bonus): belum dikerjakan karena prioritas diberikan pada fitur wajib dan bonus lainnya.
+- Hosting online (fitur bonus): belum dikerjakan. Aplikasi dijalankan secara lokal, dan demo berupa video.
