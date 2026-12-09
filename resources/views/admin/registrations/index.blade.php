@@ -32,7 +32,12 @@
         </div>
     </form>
 
-    <div class="text-muted small mb-2">Total: {{ $registrations->total() }} pendaftar</div>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="text-muted small">Total: {{ $registrations->total() }} pendaftar</div>
+        <a href="{{ route('admin.registrations.export', request()->query()) }}" class="btn btn-sm btn-success">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i>Ekspor CSV
+        </a>
+    </div>
 
     <div class="card border-0 shadow-sm">
         <div class="table-responsive">

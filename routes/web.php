@@ -27,5 +27,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('courses', CourseController::class)->except('show');
 
     Route::get('registrations', [RegistrantController::class, 'index'])->name('registrations.index');
+    Route::get('registrations/export', [RegistrantController::class, 'export'])->name('registrations.export');
     Route::patch('registrations/{registration}', [RegistrantController::class, 'update'])->name('registrations.update');
 });
