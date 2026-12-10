@@ -52,7 +52,7 @@ Prasyarat: PHP 8.3 atau lebih baru, Composer, MySQL (atau MariaDB/PostgreSQL), d
 
 1. Clone repository dan masuk ke foldernya:
 
-        git clone <url-repository>
+        git clone https://github.com/rafi1005-web/kelas-online.git
         cd kelas-online
 
 2. Pasang dependensi:
