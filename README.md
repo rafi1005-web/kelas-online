@@ -75,6 +75,8 @@ Prasyarat: PHP 8.3 atau lebih baru, Composer, MySQL (atau MariaDB/PostgreSQL), d
         DB_USERNAME=root
         DB_PASSWORD=
 
+   Catatan: di `.env.example` baris `DB_HOST`, `DB_PORT`, dan seterusnya diberi tanda `#` (komentar). Hapus tanda `#` tersebut agar pengaturan database berlaku.
+
    Untuk email konfirmasi di lokal (opsional, memakai Mailpit):
 
         MAIL_MAILER=smtp
